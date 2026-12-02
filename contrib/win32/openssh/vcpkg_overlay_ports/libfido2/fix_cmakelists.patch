@@ -1,5 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 2630e26..128e32a 100644
+index 1c97a09..b610393 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -170,7 +170,14 @@ if(UNIX)
@@ -36,7 +36,15 @@ index 2630e26..128e32a 100644
  			# use the ISO C and C++ conformant name;
  		"C6287" # redundant code: the left and right subexpressions are identical
  		)
-@@ -221,7 +228,7 @@ if(MSVC)
+@@ -214,14 +221,14 @@ if(MSVC)
+ 	string(REPLACE "C" " -wd" MSVC_DISABLED_WARNINGS_STR
+ 	    ${MSVC_DISABLED_WARNINGS_LIST})
+ 	string(REGEX REPLACE "[/-]W[1234][ ]?" "" CMAKE_C_FLAGS ${CMAKE_C_FLAGS})
+-	set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -MP -W4 -WX ${MSVC_DISABLED_WARNINGS_STR}")
++	set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -MP -W4 -WX- ${MSVC_DISABLED_WARNINGS_STR}")
+ 	set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} /Od /Z7 /guard:cf /sdl /RTCcsu")
+ 	set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} /Zi /guard:cf /sdl")
+ 	if(USE_WINHELLO)
  		add_definitions(-DUSE_WINHELLO)
  	endif()
  	set(NFC_LINUX OFF)
